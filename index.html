@@ -80,7 +80,7 @@ section{margin-top:34px}
 .sec-sub{color:var(--ink2);max-width:68ch;margin:0 0 14px}
 /* filters */
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 16px}
-.fbtn{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 15px;font-weight:700;font-size:.9rem}
+.fbtn{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 15px;font-weight:700;font-size:.9rem;min-height:44px}
 .fbtn[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .searchbox{width:100%;padding:11px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;margin-bottom:6px}
 /* cards grid */
@@ -149,6 +149,7 @@ section{margin-top:34px}
 .tool label{font-weight:700;font-size:.86rem;display:block;margin:10px 0 4px}
 .tool input[type="number"],.tool select{width:100%;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font:inherit}
 .result{background:var(--paper2);border:1.5px dashed var(--sage);border-radius:10px;padding:12px 14px;margin-top:12px;font-weight:600}
+.table-scroll{overflow-x:auto}
 table.chart{width:100%;border-collapse:collapse;font-size:.9rem}
 table.chart th,table.chart td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
 table.chart th{font-family:"Source Serif 4",serif}
@@ -253,8 +254,8 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:v
         <p style="margin-top:14px">Send this link and it opens Stitch Studio in their browser. From there they can install it onto their home screen so it opens full-screen, with its own icon, just like an app — no app store needed.</p>
         <label for="share-link" style="font-weight:700;font-size:.86rem;display:block;margin:0 0 4px">Web link — share this or scan the QR code</label>
         <div class="share-link-row">
-          <input id="share-link" type="text" readonly value="https://muse.ai/s/crochet-knitting-sewing-xdb75xq8tcxcxzxl/mR32cGjvUR40gdKfLfmv4uor0cgR6auw74fGcFB_5xw">
-          <a class="btn small" href="https://muse.ai/s/crochet-knitting-sewing-xdb75xq8tcxcxzxl/mR32cGjvUR40gdKfLfmv4uor0cgR6auw74fGcFB_5xw" target="_blank" rel="noopener">Open link ↗</a>
+          <input id="share-link" type="text" readonly value="https://cryptodabber710.github.io/stitch-studio/">
+          <a class="btn small" href="https://cryptodabber710.github.io/stitch-studio/" target="_blank" rel="noopener">Open link ↗</a>
           <button class="btn small sage" type="button" id="share-native" style="display:none">Share web version…</button>
         </div>
         <div class="install-box">
@@ -548,7 +549,7 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:v
       <div class="tool">
         <h3>Hook &amp; needle size chart</h3>
         <p>Patterns mix US, UK and metric sizes. This is the conversion makers actually need.</p>
-        <table class="chart"><thead><tr><th>Metric</th><th>Crochet (US)</th><th>Knitting (US / UK)</th></tr></thead><tbody>
+        <div class="table-scroll"><table class="chart"><thead><tr><th>Metric</th><th>Crochet (US)</th><th>Knitting (US / UK)</th></tr></thead><tbody>
         <tr><td>2.25 mm</td><td>B-1</td><td>1 / 13</td></tr>
         <tr><td>3.25 mm</td><td>D-3</td><td>3 / 10</td></tr>
         <tr><td>3.5 mm</td><td>E-4</td><td>4 / —</td></tr>
@@ -559,7 +560,7 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:v
         <tr><td>6.0 mm</td><td>J-10</td><td>10 / 4</td></tr>
         <tr><td>8.0 mm</td><td>L-11</td><td>11 / 0</td></tr>
         <tr><td>10.0 mm</td><td>N/P-15</td><td>15 / 000</td></tr>
-        </tbody></table>
+        </tbody></table></div>
       </div>
       <div class="tool">
         <h3>Abbreviation decoder</h3>
@@ -715,7 +716,7 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:v
       <div class="tool">
         <h3>Yarn weight chart</h3>
         <p>Standard yarn weights (Craft Yarn Council). Gauge is stitches per 10 cm in stockinette / single crochet.</p>
-        <table class="chart"><thead><tr><th>Weight</th><th>Names</th><th>Hook / needles</th><th>Gauge</th></tr></thead><tbody>
+        <div class="table-scroll"><table class="chart"><thead><tr><th>Weight</th><th>Names</th><th>Hook / needles</th><th>Gauge</th></tr></thead><tbody>
         <tr><td>0 · Lace</td><td>Lace, fingering 10-count</td><td>1.6–2.25 mm / 0–1</td><td>33–40 sts</td></tr>
         <tr><td>1 · Super fine</td><td>Sock, fingering, baby</td><td>2.25–3.5 mm / 1–3</td><td>27–32 sts</td></tr>
         <tr><td>2 · Fine</td><td>Sport, baby</td><td>3.5–4.5 mm / 3–5</td><td>23–26 sts</td></tr>
@@ -724,12 +725,12 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:v
         <tr><td>5 · Bulky</td><td>Chunky, craft, rug</td><td>6.5–9 mm / 9–11</td><td>12–15 sts</td></tr>
         <tr><td>6 · Super bulky</td><td>Roving</td><td>9–15 mm / 11–17</td><td>7–11 sts</td></tr>
         <tr><td>7 · Jumbo</td><td>Jumbo, roving</td><td>15 mm+ / 17+</td><td>6 sts or fewer</td></tr>
-        </tbody></table>
+        </tbody></table></div>
       </div>
       <div class="tool">
         <h3>Fabric, needle &amp; stitch guide</h3>
         <p>Match the machine needle to the fabric and most “machine problems” never happen.</p>
-        <table class="chart"><thead><tr><th>Fabric</th><th>Needle</th><th>Stitch length</th></tr></thead><tbody>
+        <div class="table-scroll"><table class="chart"><thead><tr><th>Fabric</th><th>Needle</th><th>Stitch length</th></tr></thead><tbody>
         <tr><td>Quilting cotton, linen</td><td>Universal 80/12</td><td>2.4–2.6 mm</td></tr>
         <tr><td>Light silk, chiffon, organza</td><td>Microtex 60/8–70/10</td><td>1.8–2.2 mm</td></tr>
         <tr><td>Jersey, interlock knits</td><td>Ballpoint 75/11</td><td>2.5 mm, slight zigzag</td></tr>
@@ -737,12 +738,12 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:v
         <tr><td>Denim, canvas, upholstery</td><td>Denim 90/14–100/16</td><td>2.8–3.2 mm</td></tr>
         <tr><td>Faux leather, vinyl, oilcloth</td><td>Leather 90/14, walking foot</td><td>3.0–3.5 mm, clips not pins</td></tr>
         <tr><td>Flannel, fleece</td><td>Universal 90/14</td><td>2.8–3.0 mm</td></tr>
-        </tbody></table>
+        </tbody></table></div>
       </div>
       <div class="tool">
         <h3>Leather thickness guide</h3>
         <p>Leather thickness is sold in ounces: 1 oz ≈ 0.4 mm. Match the weight to the job.</p>
-        <table class="chart"><thead><tr><th>Weight</th><th>Thickness</th><th>Best for</th></tr></thead><tbody>
+        <div class="table-scroll"><table class="chart"><thead><tr><th>Weight</th><th>Thickness</th><th>Best for</th></tr></thead><tbody>
         <tr><td>2–3 oz</td><td>0.8–1.2 mm</td><td>Linings, pouches, baby moccasins, book covers</td></tr>
         <tr><td>3–4 oz</td><td>1.2–1.6 mm</td><td>Card holders, journal covers, shoe uppers</td></tr>
         <tr><td>4–5 oz</td><td>1.6–2.0 mm</td><td>Wallets, glasses cases, small bags</td></tr>
@@ -750,12 +751,12 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:v
         <tr><td>7–8 oz</td><td>2.8–3.2 mm</td><td>Belts, tool rolls, heavy straps</td></tr>
         <tr><td>8–9 oz</td><td>3.2–3.6 mm</td><td>Soles, heavy belts, saddlery</td></tr>
         <tr><td>9–11 oz</td><td>3.6–4.4 mm</td><td>Welt strips, insole boards, armour</td></tr>
-        </tbody></table>
+        </tbody></table></div>
       </div>
       <div class="tool">
         <h3>Baby &amp; toddler size chart</h3>
         <p>Average measurements — babies vary a lot, so measure the actual baby when you can, and size up if in doubt: they grow into it in weeks.</p>
-        <table class="chart"><thead><tr><th>Age</th><th>Head Ø</th><th>Foot length</th><th>Chest</th></tr></thead><tbody>
+        <div class="table-scroll"><table class="chart"><thead><tr><th>Age</th><th>Head Ø</th><th>Foot length</th><th>Chest</th></tr></thead><tbody>
         <tr><td>Newborn</td><td>33–35 cm</td><td>8–9.5 cm</td><td>38 cm</td></tr>
         <tr><td>0–3 months</td><td>36–38 cm</td><td>9.5–10.5 cm</td><td>41 cm</td></tr>
         <tr><td>3–6 months</td><td>39–42 cm</td><td>10.5–11.5 cm</td><td>43 cm</td></tr>
@@ -763,13 +764,13 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:v
         <tr><td>12–18 months</td><td>46–48 cm</td><td>12.5–13.5 cm</td><td>48 cm</td></tr>
         <tr><td>18–24 months</td><td>48–50 cm</td><td>13.5–14.5 cm</td><td>51 cm</td></tr>
         <tr><td>2–3 years</td><td>50–52 cm</td><td>14.5–16 cm</td><td>53 cm</td></tr>
-        </tbody></table>
+        </tbody></table></div>
         <p style="margin-top:10px">Blanket sizes that work: lovey 30 × 30 cm · receiving 75 × 75 cm · crib 75 × 100 cm · toddler bed 100 × 130 cm.</p>
       </div>
       <div class="tool">
         <h3>Full shoe size chart</h3>
         <p>Adult sizes, approximate — lasts differ between makers, so the centimetre column and your own tracing (Lesson cb6) always win over the size number.</p>
-        <table class="chart"><thead><tr><th>Foot (cm)</th><th>EU</th><th>UK</th><th>US men</th><th>US women</th></tr></thead><tbody>
+        <div class="table-scroll"><table class="chart"><thead><tr><th>Foot (cm)</th><th>EU</th><th>UK</th><th>US men</th><th>US women</th></tr></thead><tbody>
         <tr><td>23.5</td><td>37</td><td>4</td><td>5</td><td>6</td></tr>
         <tr><td>24.1</td><td>38</td><td>5</td><td>6</td><td>7</td></tr>
         <tr><td>24.8</td><td>39</td><td>5.5–6</td><td>6.5</td><td>7.5</td></tr>
@@ -780,54 +781,54 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:v
         <tr><td>28.0</td><td>44</td><td>9.5–10</td><td>10.5</td><td>11.5</td></tr>
         <tr><td>28.6</td><td>45</td><td>10.5</td><td>11.5</td><td>12.5</td></tr>
         <tr><td>29.2</td><td>46</td><td>11</td><td>12</td><td>13</td></tr>
-        </tbody></table>
+        </tbody></table></div>
       </div>
       <div class="tool">
         <h3>Leather thread &amp; needle guide</h3>
         <p>Match thread weight to leather thickness and the seam’s job — too fine snaps, too thick tears the holes it passes through.</p>
-        <table class="chart"><thead><tr><th>Leather</th><th>Thread</th><th>Needle</th><th>Typical work</th></tr></thead><tbody>
+        <div class="table-scroll"><table class="chart"><thead><tr><th>Leather</th><th>Thread</th><th>Needle</th><th>Typical work</th></tr></thead><tbody>
         <tr><td>2–3 oz (soft)</td><td>0.4–0.6 mm waxed</td><td>Glover’s / harness 004</td><td>Baby shoes, pouches, linings</td></tr>
         <tr><td>3–4 oz</td><td>0.6 mm waxed</td><td>Harness 002–004</td><td>Card holders, uppers, gloves</td></tr>
         <tr><td>4–5 oz</td><td>0.8 mm waxed</td><td>Harness 002</td><td>Wallets, cases, small bags</td></tr>
         <tr><td>5–6 oz</td><td>0.8–1.0 mm waxed</td><td>Harness 001–002</td><td>Collars, totes, moccasin soles</td></tr>
         <tr><td>7–9 oz</td><td>1.0 mm waxed / linen 18/3</td><td>Harness 001, awl-stitched</td><td>Belts, welts, sole stitching</td></tr>
         <tr><td>Soles &amp; welts</td><td>Linen 18/4–18/5, well waxed</td><td>Saddler’s / curved for repairs</td><td>Welt seams, resoles, burst-seam repairs</td></tr>
-        </tbody></table>
+        </tbody></table></div>
         <p style="margin-top:10px">Rule of thumb: thread should fill the hole without forcing it. If you must haul stitches home with pliers, the thread is too thick for the holes — drop a size.</p>
       </div>
       <div class="tool">
         <h3>Resin mixing &amp; cure chart</h3>
         <p>Always follow your own resin's label first — these are the typical numbers for common craft epoxies, and the label wins every disagreement.</p>
-        <table class="chart"><thead><tr><th>Resin</th><th>Mix ratio</th><th>Working time</th><th>Demould / full cure</th></tr></thead><tbody>
+        <div class="table-scroll"><table class="chart"><thead><tr><th>Resin</th><th>Mix ratio</th><th>Working time</th><th>Demould / full cure</th></tr></thead><tbody>
         <tr><td>Tabletop / craft epoxy</td><td>1 : 1 by volume</td><td>30–45 min</td><td>12–24 h / 3–7 days</td></tr>
         <tr><td>Casting epoxy (deep pour)</td><td>2 : 1 by volume</td><td>2–6 hrs</td><td>48–72 h / 7–10 days</td></tr>
         <tr><td>UV resin</td><td>Ready to use</td><td>Until cured</td><td>1–4 min under a UV lamp</td></tr>
-        </tbody></table>
+        </tbody></table></div>
         <p style="margin-top:10px">Work at 21–25 °C: cold resin is thick and holds bubbles, and below about 18 °C many epoxies cure soft or cloudy. Warm the sealed bottles in warm (not hot) water for 10 minutes before a winter pour. Measure exactly — off-ratio resin stays sticky forever.</p>
       </div>
       <div class="tool">
         <h3>Soap-making quick numbers</h3>
         <p>The figures behind the soap lessons and recipes. Every new cold-process recipe still goes through a lye calculator before you make it — no exceptions.</p>
-        <table class="chart"><thead><tr><th>Thing</th><th>Number</th><th>Why</th></tr></thead><tbody>
+        <div class="table-scroll"><table class="chart"><thead><tr><th>Thing</th><th>Number</th><th>Why</th></tr></thead><tbody>
         <tr><td>Superfat</td><td>5% for beginners</td><td>Leaves 5% of oils unsaponified — gentler bars, safe margin</td></tr>
         <tr><td>Mixing temperature</td><td>35–45 °C, oils and lye close together</td><td>Emulsifies smoothly without false trace</td></tr>
         <tr><td>Water : lye</td><td>About 2 : 1 by weight</td><td>Dissolves lye fully, workable pour</td></tr>
         <tr><td>Unmould &amp; cut</td><td>24–48 hrs</td><td>Firm like hard cheese; gloves still on</td></tr>
         <tr><td>Cure (cold process)</td><td>4–6 weeks</td><td>Water leaves, bars harden, lather improves</td></tr>
         <tr><td>Melt &amp; pour</td><td>Use straight away</td><td>Already saponified — set 1–2 hrs, wrap, use</td></tr>
-        </tbody></table>
+        </tbody></table></div>
         <p style="margin-top:10px">Lye safety, always: goggles and gloves, lye INTO water (“snow falls on the lake”), ventilation, no aluminium pans or utensils, and fresh soap is caustic for the first 24–48 hours.</p>
       </div>
       <div class="tool">
         <h3>Homemade cleaning chart</h3>
         <p>The standard ratios behind the household recipes — and the combinations that must never meet.</p>
-        <table class="chart"><thead><tr><th>Job</th><th>Mix</th><th>Contact time</th></tr></thead><tbody>
+        <div class="table-scroll"><table class="chart"><thead><tr><th>Job</th><th>Mix</th><th>Contact time</th></tr></thead><tbody>
         <tr><td>Produce wash (spray)</td><td>1 cup water + 2 Tbsp vinegar + 1 Tbsp lemon juice</td><td>Spray, wait 1–2 min, rinse well</td></tr>
         <tr><td>Produce soak</td><td>3 parts water : 1 part vinegar, or 1 tsp baking soda per 2 cups water</td><td>Soak 10–15 min, rinse well</td></tr>
         <tr><td>Disinfectant spray</td><td>70% isopropyl alcohol, undiluted (or 3 parts 99% + 1 part water)</td><td>Keep surface wet 30 sec–1 min</td></tr>
         <tr><td>All-purpose cleaner</td><td>1 part citrus-infused vinegar : 1 part water</td><td>Spray &amp; wipe; not on stone</td></tr>
         <tr><td>Laundry soap (powder)</td><td>1 bar grated soap + 1 cup washing soda + 1 cup borax</td><td>1–2 Tbsp per load</td></tr>
-        </tbody></table>
+        </tbody></table></div>
         <p style="margin-top:10px"><strong>Never mix:</strong> bleach + vinegar (chlorine gas), bleach + ammonia (chloramine gas), bleach + rubbing alcohol, vinegar + hydrogen peroxide in the same bottle. The recipes in this app use no bleach. Label every bottle with contents and date.</p>
       </div>
     </div>
@@ -2292,7 +2293,6 @@ var IDEAS=[
 ['sew','wear','Sewn Scrunchie Set','Beginner','Fabric tubes with elastic threaded through — ten minutes each. Start: a safety pin on the elastic end stops it vanishing into the tube.'],
 ['leather','wear','Leather Key Fob','Beginner','A strap, two rivets and an edge burnish — leatherwork’s true first project. Start: cut with a sharp knife in several light passes, never one hard push.'],
 ['cobble','repair','Glue a Flapping Sole','Beginner','Contact cement, clamping and patience for a sole that has come away. Start: clean both surfaces until they look too clean — glue fails on dust, not on leather.'],
-['leather','home','Leather Coasters','Beginner','Circles cut from veg tan, edges bevelled and burnished. Start: case the leather (dampen it) before tooling or stamping, or the impressions fade.'],
 ['cobble','home','Polish & Shine Dress Shoes','Beginner','Brush, cream polish, wax, and a final buff — the full shine routine. Start: remove the laces first; polish under them is where the scruff hides.'],
 ['leather','gift','Leather Cord Keepers','Beginner','Small snapped wraps that tame earbuds and charging cables. Start: snap placement decides everything — mark it with the cable actually inside.'],
 ['cobble','wear','Insoles from Old Yoga Mats','Beginner','Trace, cut, and bevel — comfort insoles from a retired mat. Start: trace the shoe’s own insole, not your foot; the shoe is the boss.']
@@ -2443,8 +2443,12 @@ function wireToggle(btn,arr,id,offText,onText,after){
   });
 }
 function applyProgress(np){
-  S.row=np.row||0; S.st=np.st||0; S.rep=np.rep||0; S.tsec=np.tsec||0; S.trows=np.trows||0;
-  S.checks=np.checks||{}; S.favs=np.favs||[]; S.doneL=np.doneL||[]; S.doneP=np.doneP||[]; S.steps=np.steps||{};
+  if(!np||typeof np!=='object')return;
+  S.row=+np.row||0; S.st=+np.st||0; S.rep=+np.rep||0; S.tsec=+np.tsec||0; S.trows=+np.trows||0;
+  S.checks=(np.checks&&typeof np.checks==='object'&&!Array.isArray(np.checks))?np.checks:{};
+  for(var k in S.checks){ if(!Array.isArray(S.checks[k]))delete S.checks[k]; }
+  S.favs=Array.isArray(np.favs)?np.favs:[]; S.doneL=Array.isArray(np.doneL)?np.doneL:[]; S.doneP=Array.isArray(np.doneP)?np.doneP:[];
+  S.steps=(np.steps&&typeof np.steps==='object'&&!Array.isArray(np.steps))?np.steps:{};
   C.row=S.row; C.st=S.st; C.rep=S.rep; drawC();
   T.sec=S.tsec; T.rows=S.trows; if(typeof drawT==='function')drawT();
   saveProgress(); renderLessons(); renderPatterns(); renderProgress();
@@ -2793,7 +2797,7 @@ if(window.matchMedia){var _mq=window.matchMedia('(prefers-color-scheme: dark)');
    private in-app gateway address only this device/session can open, and in
    the installed Android app it is a file:// address on the phone — both
    produce a copied link and a QR code that go nowhere for anyone else. */
-var PUBLIC_SHARE_URL='https://muse.ai/s/crochet-knitting-sewing-xdb75xq8tcxcxzxl/mR32cGjvUR40gdKfLfmv4uor0cgR6auw74fGcFB_5xw';
+var PUBLIC_SHARE_URL='https://cryptodabber710.github.io/stitch-studio/';
 function shareURL(){return PUBLIC_SHARE_URL}
 function drawQRInto(cvId,wrapId,url,label){
   var cv=document.getElementById(cvId);
