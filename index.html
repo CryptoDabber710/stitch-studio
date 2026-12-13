@@ -3504,7 +3504,39 @@ document.addEventListener('change',function(e){
   if(!c.checked&&i>-1)S.checks[pid].splice(i,1);
   saveProgress(); renderProgress();
 });
+/* ---------- In-app back stack (for the Android wrapper's Back button) ----------
+   show() below is the only way the app changes views, so the stack is tracked
+   there: moving to a different main view pushes the view being left; opening a
+   detail page pushes the view it returns to (detailReturn — the same target
+   its on-screen back button uses), and leaving a detail page for that target
+   via the on-screen back button pops that entry again instead of adding one.
+   The wrapper calls window.__nativeBack() when the phone's Back button is
+   pressed: it pops the stack and shows that view without pushing, returning
+   true; with an empty stack it returns false and does nothing, so the wrapper
+   can close the app. After every navigation change the new depth is reported
+   through the StitchBridge bridge — but only when the wrapper has provided
+   one, so the plain web version in a browser is untouched. */
+var navStack=[], curView='home', navGoingBack=false;
+function reportBackDepth(){
+  if(window.StitchBridge&&typeof window.StitchBridge.setBackDepth==='function'){
+    window.StitchBridge.setBackDepth(navStack.length);
+  }
+}
 function show(view){
+  if(navGoingBack){
+    curView=view;
+    reportBackDepth();
+  }else if(view!==curView){
+    if(view==='detail'){
+      navStack.push(detailReturn||'home');
+    }else if(curView==='detail'&&view===(detailReturn||'home')){
+      if(navStack.length&&navStack[navStack.length-1]===view)navStack.pop();
+    }else{
+      navStack.push(curView);
+    }
+    curView=view;
+    reportBackDepth();
+  }
   $$('.view').forEach(function(v){v.classList.remove('active')});
   $('#view-'+view).classList.add('active');
   if(view==='tools')renderProgress();
@@ -3512,6 +3544,14 @@ function show(view){
   if(view!=='detail') lastView=view;
   window.scrollTo({top:0});
 }
+window.__nativeBack=function(){
+  if(!navStack.length)return false;
+  var target=navStack.pop();
+  navGoingBack=true;
+  show(target);
+  navGoingBack=false;
+  return true;
+};
 document.addEventListener('click',function(e){
   var g=e.target.closest('[data-goto]');
   if(g){
